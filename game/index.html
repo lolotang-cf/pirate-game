@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltwind Seas — a pirate game</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #06222e; overflow: hidden; font-family: Georgia, 'Times New Roman', serif; }
+  #wrap { position: relative; width: 1280px; height: 800px; margin: 0 auto; }
+  canvas#game { display: block; width: 1280px; height: 800px; background: #0a3d52; cursor: crosshair; }
+  #hud { position: absolute; inset: 0; pointer-events: none; }
+  .panel { position: absolute; background: rgba(12, 28, 38, 0.88); border: 2px solid #e8b34b; border-radius: 8px; color: #f2e6c8; padding: 12px 14px; }
+  #panel { left: 12px; top: 12px; width: 250px; pointer-events: none; }
+  #panel h2 { margin: 0 0 6px; font-size: 15px; color: #ffd94d; letter-spacing: 1px; }
+  #panel h3 { margin: 10px 0 4px; font-size: 12px; color: #7fd4c1; letter-spacing: 1px; }
+  #panel .row { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; line-height: 1.55; }
+  #panel .row b { color: #fff; }
+  #panel .dim, .dim { color: #9db8a8; font-size: 12px; }
+  .bar { flex: 1; height: 10px; background: #123; border: 1px solid #555; border-radius: 4px; overflow: hidden; margin-top: 3px; }
+  .fill.hull { height: 100%; background: #7ee081; width: 100%; }
+  #minimap { position: absolute; right: 12px; top: 126px; border: 2px solid #e8b34b; border-radius: 6px; pointer-events: none; }
+  #toast { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); background: rgba(12,28,38,0.92); border: 1px solid #e8b34b; color: #ffd94d; padding: 10px 18px; border-radius: 20px; font-size: 15px; opacity: 0; transition: opacity 0.3s; white-space: nowrap; }
+  #toast.show { opacity: 1; }
+  #trade { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 560px; pointer-events: auto; z-index: 5; }
+  #trade h2 { margin: 0 0 6px; color: #ffd94d; font-size: 17px; }
+  .trade-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .trade-grid button, .card button { background: #e8b34b; color: #1d2b33; border: none; border-radius: 6px; padding: 9px 10px; font-family: Georgia, serif; font-size: 14px; font-weight: bold; cursor: pointer; }
+  .trade-grid button:hover, .card button:hover { background: #ffd94d; }
+  #screen { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(4, 18, 26, 0.55); pointer-events: auto; z-index: 10; }
+  #screen.hidden, .hidden { display: none !important; }
+  .card { background: rgba(12, 28, 38, 0.95); border: 3px solid #e8b34b; border-radius: 12px; color: #f2e6c8; padding: 28px 36px; max-width: 640px; text-align: center; }
+  .card h1 { color: #ffd94d; margin: 0 0 8px; font-size: 34px; letter-spacing: 2px; }
+  .card .tag { color: #7fd4c1; font-style: italic; margin-top: 0; }
+  .card .controls { background: rgba(255,255,255,0.06); border-radius: 8px; padding: 10px; line-height: 1.7; }
+  .card button { margin-top: 12px; padding: 12px 28px; font-size: 17px; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"></canvas>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
